@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Thêm đơn thuốc</h2>
+
+<div th:if="${error}" style="color:red" th:text="${error}"></div>
+
+<form action="/prescriptions/save" method="post" th:object="${prescription}">
+  Mã bệnh nhân: <input type="text" th:field="*{patientCode}"/><br/>
+
+  <!-- demo 1 dòng -->
+  Tên thuốc: <input type="text" name="details[0].medicineName"/><br/>
+  Số lượng: <input type="number" name="details[0].quantity"/><br/>
+
+  <button type="submit">Lưu</button>
+</form>
+</body>
+</html>
